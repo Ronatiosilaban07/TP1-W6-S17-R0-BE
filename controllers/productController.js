@@ -27,7 +27,7 @@ exports.getProducts = async (req, res) => {
     const result = products.map(product => ({
       ...product.toObject(),
       image: product.image
-        ? `http://localhost:5000/${product.image}`
+        ? product.image
         : null
     }));
   res.json(result);
@@ -43,7 +43,7 @@ exports.getProductById = async (req, res) => {
     const result = {
       ...product.toObject(),
       image: product.image
-        ? `http://localhost:5000/${product.image}`
+        ? product.image
         : null,
     };
 
